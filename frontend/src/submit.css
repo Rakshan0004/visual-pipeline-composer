@@ -1,0 +1,269 @@
+/* submit.css — styled to match Aurora/Midnight theme */
+
+/* Bar styles are handled globally in index.css, thin styling overrides here */
+
+/* Summary Modal Overlay Backdrop */
+.submit-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: oklch(5% 0.005 45 / 0.65);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  animation: fadeIn var(--dur-short) var(--ease-out);
+}
+
+/* Modal Box Container */
+.submit-modal-container {
+  background: var(--color-paper-3);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp var(--dur-normal) var(--ease-out);
+}
+
+/* Modal Header */
+.submit-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+
+.submit-modal-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.submit-modal-header-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.submit-modal-title h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.submit-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--color-neutral);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition: 
+    color var(--dur-micro) var(--ease-out),
+    background var(--dur-micro) var(--ease-out);
+}
+
+.submit-modal-close:hover {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+/* Modal Body */
+.submit-modal-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.submit-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.submit-stat-label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.submit-stat-val {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+}
+
+.submit-divider {
+  height: 1px;
+  background: var(--color-rule);
+}
+
+.submit-validation-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.submit-validation-title {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: var(--display-weight);
+  color: var(--color-neutral);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+/* Status Badge Alerts */
+.submit-status-badge {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+.submit-status-badge.success {
+  background: oklch(71% 0.16 150 / 0.08);
+  border-color: oklch(71% 0.16 150 / 0.25);
+  color: var(--color-success);
+}
+
+.submit-status-badge.error {
+  background: oklch(63% 0.19 25 / 0.08);
+  border-color: oklch(63% 0.19 25 / 0.25);
+  color: var(--color-error);
+}
+
+.badge-icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.badge-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badge-text-group strong {
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+}
+
+.badge-desc {
+  font-size: 11px;
+  color: var(--color-muted);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+
+/* Modal Footer */
+.submit-modal-footer {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit-modal-btn {
+  padding: var(--space-sm) var(--space-xl);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: 
+    background var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+
+.submit-modal-btn:hover {
+  background: var(--color-paper);
+  border-color: var(--color-neutral);
+}
+
+/* Error Toast Alert */
+.submit-error-toast {
+  position: fixed;
+  bottom: 80px;
+  right: var(--space-xl);
+  background: var(--color-paper-3);
+  border: 1px solid oklch(63% 0.19 25 / 0.3);
+  box-shadow: var(--shadow-md), 0 0 20px oklch(63% 0.19 25 / 0.1);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  z-index: var(--z-toast);
+  animation: slideInRight var(--dur-normal) var(--ease-out);
+  max-width: 320px;
+  border-left: 4px solid var(--color-error);
+}
+
+.error-toast-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.error-toast-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-ink);
+  flex-grow: 1;
+  line-height: var(--lh-snug);
+}
+
+.error-toast-close {
+  background: transparent;
+  border: none;
+  color: var(--color-neutral);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.error-toast-close:hover {
+  color: var(--color-ink);
+}
+
+/* Slide in animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

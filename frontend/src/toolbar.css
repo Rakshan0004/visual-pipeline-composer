@@ -1,0 +1,6 @@
+/* toolbar.css — Atmospheric Midnight: sidebar workbench layout
+ * All global classes live in index.css. This file is a thin passthrough.
+ * Components import this to get draggable-node chip colours wired to tokens.
+ */
+
+/* No extra rules needed — index.css owns .draggable-node, .toolbar-* */

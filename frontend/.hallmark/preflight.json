@@ -1,0 +1,7 @@
+{
+  "fontStack": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif (src/index.css L3)",
+  "palette": "None (no custom properties, inline colors in src/draggableNode.js L23)",
+  "motion": "None (no motion libraries in package.json)",
+  "spacing": "None (no spacing scale in src/index.css)",
+  "framework": "React 18 / Create React App (package.json L9)"
+}

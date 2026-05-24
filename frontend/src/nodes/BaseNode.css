@@ -1,0 +1,351 @@
+/* Hallmark · component: BaseNode · genre: atmospheric · theme: Midnight
+ * states: default · hover · selected · focus
+ */
+
+/* ── Base node shell ── */
+.base-node {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  width: 175px;
+  min-height: 54px;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: visible; /* allow handle overflow */
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+  cursor: pointer;
+  padding: 0 var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.base-node:hover {
+  border-color: var(--node-header-color, var(--color-rule-2));
+  box-shadow: var(--shadow-md), 0 0 12px oklch(from var(--node-header-color, var(--color-rule)) l c h / 0.1);
+  transform: translateY(-1.5px);
+}
+
+/* Selected state — ReactFlow adds .selected to the outer wrapper */
+.react-flow__node.selected .base-node {
+  border-color: var(--node-header-color, var(--color-accent));
+  box-shadow: 0 0 0 1px var(--node-header-color, var(--color-accent)),
+              0 8px 24px oklch(from var(--node-header-color, var(--color-accent)) l c h / 0.25),
+              var(--shadow-md);
+}
+
+/* ── Main Container (Icon, Title, Edit Button) ── */
+.node-main-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  height: 52px;
+  box-sizing: border-box;
+}
+
+.node-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--node-header-color, var(--color-rule)) 0%, color-mix(in oklch, var(--node-header-color, var(--color-rule)), black 8%) 100%);
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.15), 0 2px 4px oklch(0% 0 0 / 0.15);
+  flex-shrink: 0;
+}
+
+.node-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.node-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  min-width: 0; /* allows text truncation */
+}
+
+.node-display-name {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.node-header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: 1px;
+}
+
+.node-type-label {
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: var(--display-weight);
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.2;
+}
+
+.node-badge-pill {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: var(--weight-bold);
+  background: color-mix(in oklch, var(--node-header-color, var(--color-accent)) 15%, transparent);
+  color: var(--node-header-color, var(--color-accent));
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in oklch, var(--node-header-color, var(--color-accent)) 25%, transparent);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Subtle Edit Button */
+.node-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  color: var(--color-neutral);
+  opacity: 0;
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    background var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.base-node:hover .node-edit-btn {
+  opacity: 0.7;
+}
+
+.node-edit-btn:hover {
+  background: var(--color-paper-3);
+  color: var(--color-accent);
+  opacity: 1 !important;
+}
+
+/* ── Node body (only used by NoteNode or special canvasing) ── */
+.node-canvas-body {
+  padding: 0 var(--space-xs) var(--space-sm) var(--space-xs);
+  box-sizing: border-box;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.node-textarea {
+  width: 100%;
+  flex-grow: 1;
+  background: var(--color-paper-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: var(--space-xs);
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.node-textarea:focus {
+  border-color: var(--color-accent);
+}
+
+
+/* ── Handles ── */
+.base-node .react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  background: var(--node-header-color, var(--color-rule-2)) !important;
+  border: 2px solid var(--color-paper-2) !important;
+  box-shadow: 0 0 0 1px var(--color-rule) !important;
+  border-radius: 50% !important;
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    background var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out);
+  cursor: crosshair;
+  z-index: 100;
+}
+
+.base-node .react-flow__handle-left {
+  left: -6px !important;
+}
+
+.base-node .react-flow__handle-right {
+  right: -6px !important;
+}
+
+.base-node .react-flow__handle:hover,
+.base-node .react-flow__handle-connecting {
+  transform: scale(1.3) !important;
+  background: var(--node-header-color, var(--color-accent)) !important;
+  box-shadow: 0 0 0 2px var(--color-paper-2) !important,
+              0 0 8px var(--node-header-color, var(--color-accent)) !important;
+}
+
+/* Handle labels */
+.handle-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: var(--weight-medium);
+  color: var(--color-neutral);
+  position: absolute;
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--color-paper-3);
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-rule);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-50%);
+}
+
+/* Show handle label on hover of the node */
+.base-node:hover .handle-label {
+  opacity: 0.95;
+}
+
+.handle-label-left {
+  right: 12px;
+}
+
+.handle-label-right {
+  left: 12px;
+}
+
+/* ── Per-type accent colour assignments ── */
+.node-input     { --node-header-color: var(--color-input); }
+.node-output    { --node-header-color: var(--color-output); }
+.node-llm       { --node-header-color: var(--color-llm); }
+.node-text      { --node-header-color: var(--color-text-node); }
+.node-api       { --node-header-color: var(--color-api); }
+.node-condition { --node-header-color: var(--color-condition); }
+.node-transform { --node-header-color: var(--color-transform); }
+.node-merge     { --node-header-color: var(--color-merge); }
+.node-note      { --node-header-color: var(--color-note); }
+
+.base-node .node-icon-wrapper {
+  background: var(--node-header-color, var(--color-rule));
+}
+
+/* Left border accent strip for extra premium look */
+.base-node::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--radius-md);
+  bottom: var(--radius-md);
+  width: 3px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--node-header-color, var(--color-rule));
+  opacity: 0.85;
+}
+
+/* Note node specific overrides: yellow sticky note feel */
+.node-note {
+  background: oklch(14% 0.012 60);
+  width: 175px;
+  height: auto;
+  min-height: 100px;
+  align-items: stretch;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.node-note .node-main-container {
+  height: 36px;
+  border-bottom: 1px dashed var(--color-rule);
+  margin-bottom: var(--space-xs);
+}
+
+/* ── Metadata container & grid rows ── */
+.node-metadata-container {
+  border-top: 1px dashed var(--color-rule);
+  padding: var(--space-sm) 0;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.node-metadata-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.node-metadata-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: var(--weight-medium);
+  color: var(--color-neutral);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.node-metadata-value {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-rule);
+  max-width: 95px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+/* Method specific badge colors */
+.node-metadata-value.val-get {
+  color: var(--color-success) !important;
+  background: oklch(from var(--color-success) l c h / 0.1) !important;
+  border-color: oklch(from var(--color-success) l c h / 0.25) !important;
+}
+
+.node-metadata-value.val-post {
+  color: var(--color-input) !important;
+  background: oklch(from var(--color-input) l c h / 0.1) !important;
+  border-color: oklch(from var(--color-input) l c h / 0.25) !important;
+}
+
+.node-metadata-value.val-put {
+  color: var(--color-warning) !important;
+  background: oklch(from var(--color-warning) l c h / 0.1) !important;
+  border-color: oklch(from var(--color-warning) l c h / 0.25) !important;
+}
+
+.node-metadata-value.val-delete {
+  color: var(--color-error) !important;
+  background: oklch(from var(--color-error) l c h / 0.1) !important;
+  border-color: oklch(from var(--color-error) l c h / 0.25) !important;
+}

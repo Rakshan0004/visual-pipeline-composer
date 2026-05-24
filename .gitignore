@@ -1,0 +1,25 @@
+# Dependencies (Global)
+node_modules/
+node_modules*
+*node_modules
+
+# Build artifacts
+frontend/build/
+build/
+dist/
+
+# Backend virtual environments and caches
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+.venv/
+env/
+venv/
+venv*
+
+# IDE and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
